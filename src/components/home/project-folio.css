@@ -47,9 +47,9 @@
 .folio-plot-size > span { display: block; font-size: 10px; color: var(--text-muted); margin-bottom: 8px; }
 .folio-plot-size > strong { font-size: 19px; font-weight: 500; }
 .folio-plot-size small { font-size: 9px; font-weight: 400; }
-.folio-plot-size > button { display: flex; justify-content: flex-end; align-items: center; gap: 18px; width: 100%; background: none; border: 0; padding: 12px 0 0; font-size: 9px; }
-.folio-plot-size > button svg { transition: transform .3s; }
-.folio-plot-size > button:hover svg { transform: translate(3px, -3px); }
+.folio-plot-size > a { display: flex; justify-content: flex-end; align-items: center; gap: 18px; width: 100%; padding: 12px 0 0; font-size: 9px; }
+.folio-plot-size > a svg { transition: transform .3s; }
+.folio-plot-size > a:hover svg { transform: translate(3px, -3px); }
 .folio-empty { padding: 80px 20px; text-align: center; background: var(--surface); }
 .folio-empty h3 { font-size: 44px; font-weight: 450; line-height: 1.2; margin: 23px 0; }
 .folio-empty > p { font-size: 12px; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; }
