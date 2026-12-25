@@ -112,9 +112,16 @@ export function ProjectIndex({ projects }: { projects: Project[] }) {
   );
 }
 
-export function ProjectDetail({ project, related }: { project: Project; related: Project }) {
+export function ProjectDetail({ project, related }: { project: Project; related?: Project }) {
   const reduced = useReducedMotion();
   const ribbonIcons = [Route, MapPin, Crown, Gem];
+  const mapCoordinates = project.coordinates?.join(",");
+  const projectFacts: [string, string][] = [
+    ["LOCATION", project.location],
+    ["THE SETTING", project.region],
+    ...(project.sizes ? [["PLOT CONCEPT", `${project.sizes[0]}–${project.sizes[1]} sq. yd.`] as [string, string]] : []),
+    ["THE VISION", project.type],
+  ];
 
   return (
     <>
@@ -159,12 +166,7 @@ export function ProjectDetail({ project, related }: { project: Project; related:
               {project.description}
             </p>
             <div className="mt-7 grid grid-cols-2 border-y border-[var(--border)] md:mt-[37px] md:grid-cols-4">
-              {[
-                ["LOCATION", project.location],
-                ["THE SETTING", project.region],
-                ["PLOT CONCEPT", `${project.sizes[0]}–${project.sizes[1]} sq. yd.`],
-                ["THE VISION", project.type],
-              ].map(([label, value], index) => (
+              {projectFacts.map(([label, value], index) => (
                 <div
                   key={label}
                   className={`flex flex-col gap-[11px] py-[15px] pr-[10px] ${index > 0 ? "pl-[13px]" : ""} ${index >= 2 ? "border-t border-[var(--border)] md:border-t-0" : ""} ${index === 2 ? "pl-0 md:border-l md:border-[var(--border)] md:pl-5" : ""} ${index === 1 ? "md:border-l md:border-[var(--border)] md:pl-5" : ""} ${index === 3 ? "md:border-l md:border-[var(--border)] md:pl-5" : ""} md:py-[21px]`}
@@ -175,14 +177,14 @@ export function ProjectDetail({ project, related }: { project: Project; related:
               ))}
             </div>
 
-            <details className="group mt-4 w-full overflow-hidden border border-[var(--border)] bg-[color-mix(in_srgb,var(--surface-secondary)_28%,var(--surface))]">
+            {mapCoordinates && <details className="group mt-4 w-full overflow-hidden border border-[var(--border)] bg-[color-mix(in_srgb,var(--surface-secondary)_28%,var(--surface))]">
               <summary className="flex cursor-pointer list-none items-center gap-[10px] p-3 transition-colors hover:bg-[var(--surface-secondary)] [&::-webkit-details-marker]:hidden md:gap-[15px] md:px-4 md:py-[14px]">
                 <span className="grid size-[34px] shrink-0 place-items-center rounded-full border border-[var(--border)] text-[var(--brand-primary)] md:size-[38px]">
                   <MapPinned size={19} strokeWidth={1.5} />
                 </span>
                 <span className="flex min-w-0 flex-col gap-[5px]">
                   <small className="text-[7px] tracking-[.11em] text-[var(--text-muted)]">PROJECT LOCATION</small>
-                  <strong className="text-[8px] font-semibold tracking-[.015em] md:text-[10px]">22.0343901° N, 71.9491776° E</strong>
+                  <strong className="text-[8px] font-semibold tracking-[.015em] md:text-[10px]">{project.coordinates?.[0].toFixed(7)}° N, {project.coordinates?.[1].toFixed(7)}° E</strong>
                 </span>
                 <span className="ml-auto flex shrink-0 items-center gap-1 text-[7px] text-[var(--brand-primary)] md:gap-2 md:text-[9px]">
                   View map
@@ -194,14 +196,14 @@ export function ProjectDetail({ project, related }: { project: Project; related:
                   <iframe
                     className="block h-[210px] w-full border-0 border-t border-[var(--border)] bg-[var(--surface-secondary)] md:h-[280px]"
                     title={`Map location for ${project.name}`}
-                    src="https://maps.google.com/maps?q=22.0343901,71.9491776&z=12&output=embed"
+                    src={`https://maps.google.com/maps?q=${mapCoordinates}&z=12&output=embed`}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     allowFullScreen
                   />
                   <a
                     className="flex items-center justify-end gap-2 border-t border-[var(--border)] px-4 py-[11px] text-[9px]"
-                    href="https://maps.google.com/?q=22.0343901,71.9491776"
+                    href={`https://maps.google.com/?q=${mapCoordinates}`}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -209,7 +211,7 @@ export function ProjectDetail({ project, related }: { project: Project; related:
                   </a>
                 </div>
               </div>
-            </details>
+            </details>}
           </div>
         </section>
 
@@ -279,7 +281,7 @@ export function ProjectDetail({ project, related }: { project: Project; related:
                 transition={{ duration: .55, delay: index * .07, ease }}
               >
                 <div className="group relative aspect-square overflow-hidden bg-[var(--surface-secondary)] md:aspect-[1.22]">
-                  <Image src={item.image} alt={`${item.title} in the ${project.location} region`} fill sizes="(max-width: 700px) 100vw, 25vw" className="object-cover transition-transform duration-[800ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.05] motion-reduce:transition-none" />
+                  <Image src={item.image} alt={`${item.title} in the ${project.location} region`} fill sizes="(max-width: 700px) 100vw, 25vw" quality={92} className="object-cover transition-transform duration-[800ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.05] motion-reduce:transition-none" />
                   <div className="pointer-events-none absolute inset-[45%_0_0] bg-gradient-to-b from-transparent to-black/35" />
                   <span className="absolute left-[13px] top-[13px] z-[1] text-[8px] text-white">0{index + 1}</span>
                 </div>
@@ -310,7 +312,7 @@ export function ProjectDetail({ project, related }: { project: Project; related:
                 { image: project.infrastructure.mapImage, alt: `Illustrative regional context for ${project.location}`, label: "REGIONAL CONTEXT · ILLUSTRATIVE", size: "35vw" },
               ].map((item) => (
                 <div key={item.label} className="group relative min-h-[240px] overflow-hidden bg-[var(--surface-secondary)] md:min-h-[330px]">
-                  <Image src={item.image} alt={item.alt} fill sizes={item.size} className="object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
+                  <Image src={item.image} alt={item.alt} fill sizes={item.size} quality={92} className="object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
                   <div className="absolute inset-[45%_0_0] bg-gradient-to-b from-transparent to-black/50" />
                   <span className="absolute bottom-[18px] left-[19px] z-[1] text-[7px] uppercase tracking-[.09em] text-white md:text-[8px]">{item.label}</span>
                 </div>
@@ -341,7 +343,7 @@ export function ProjectDetail({ project, related }: { project: Project; related:
           </div>
         </section>
 
-        <section className={`${container} grid gap-[18px] py-12 md:grid-cols-[.85fr_1.15fr] md:items-center md:gap-[46px] md:py-[68px]`}>
+        {related && <section className={`${container} grid gap-[18px] py-12 md:grid-cols-[.85fr_1.15fr] md:items-center md:gap-[46px] md:py-[68px]`}>
           <div>
             <p className="mb-2 text-[8px] text-[var(--text-muted)]">The collection, continued</p>
             <h2 className="text-[36px] tracking-[-.04em] md:text-[clamp(31px,3.8vw,46px)]">{related.name}</h2>
@@ -354,7 +356,7 @@ export function ProjectDetail({ project, related }: { project: Project; related:
             <Image src={related.image} alt={`${related.name} concept`} fill sizes="50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none" />
             <span className="absolute bottom-[17px] right-[17px] grid size-[42px] place-items-center rounded-full bg-[var(--brand-accent)] text-[var(--brand-dark)]"><ArrowRight size={22} /></span>
           </Link>
-        </section>
+        </section>}
         <HorizonCTA />
       </main>
       <SiteFooter />

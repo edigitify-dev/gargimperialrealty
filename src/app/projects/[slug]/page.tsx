@@ -23,6 +23,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const index = projects.findIndex(item => item.id === slug);
   if (index < 0) notFound();
   const project = projects[index];
-  const related = projects[(index + 1) % projects.length];
+  const related = projects.length > 1 ? projects[(index + 1) % projects.length] : undefined;
   return <ProjectDetail project={project} related={related} />;
 }

@@ -11,7 +11,7 @@
 .desktop-nav { display: flex; align-items: center; gap: 31px; }
 .desktop-nav a { position: relative; padding: 15px 0; font-size: 13px; font-weight: 600; white-space: nowrap; }
 .desktop-nav a::after { content: ''; position: absolute; height: 2px; bottom: 6px; left: 0; background: var(--brand-accent); width: 100%; transform: scaleX(0); transform-origin: left; transition: transform .25s; }
-.desktop-nav a:hover::after, .desktop-nav a.active::after { transform: scaleX(1); }
+.desktop-nav a.active::after { transform: scaleX(1); }
 .header .nav-cta { min-height: 54px; padding: 16px 29px; font-size: 13px; gap: 28px; border-radius: 4px; flex-shrink: 0; white-space: nowrap; }
 .menu-toggle { display: none; padding: 8px; border: 0; background: transparent; }
 .mobile-nav { display: none; }
@@ -42,5 +42,6 @@
   .menu-toggle { display: block; }
   .mobile-nav { display: flex; flex-direction: column; background: var(--surface); overflow: hidden; padding-inline: 25px; }
   .mobile-nav > a:not(.button) { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.mobile-nav > a.active { color: var(--accent-ink); font-weight: 700; border-bottom-color: var(--brand-accent); }
   .mobile-nav > .button { margin: 20px 0 25px; }
 }

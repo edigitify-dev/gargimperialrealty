@@ -3,7 +3,8 @@ export type Project = {
   name: string;
   location: string;
   region: string;
-  sizes: [number, number];
+  sizes?: [number, number];
+  coordinates?: [number, number];
   budget: "essential" | "signature" | "bespoke";
   type: string;
   image: string;
@@ -19,60 +20,24 @@ export type Project = {
 // Budget bands demonstrate filtering only and do not represent verified prices.
 export const projects: Project[] = [
   {
-    id: "imperial-greens", name: "Imperial Greens", location: "New Chandigarh", region: "Chandigarh region",
-    sizes: [150, 250], budget: "essential", type: "Garden-side residential plots", image: "/images/landscape.webp",
-    description: "A concept for a quieter everyday. Generous green edges and thoughtfully connected residential plots offer room to imagine a home of your own.",
-    tagline: "A considered address, with room to grow.", status: "A considered vision",
+    id: "blackbuck-residency", name: "Blackbuck Residency", location: "Dholera", region: "Dholera SIR, Gujarat",
+    coordinates: [22.0343901, 71.9491776], budget: "bespoke", type: "Ultra luxury plotted development", image: "/images/landscape.webp",
+    description: "Blackbuck Residency is presented as an ultra luxury plotted development on a 55-metre-wide road, at the Dholera SIR boundary. The brochure highlights its strategic location, premium positioning and distinctive concept and design.",
+    tagline: "Redefining luxury. Redefining living.", status: "Ultra luxury development",
     highlights: [
-      { title: "A connected address", description: "Thoughtful access keeps everyday destinations within easy reach.", icon: "road" },
-      { title: "A greener edge", description: "Landscape led planning creates a softer arrival and a calmer pace.", icon: "pin" },
-      { title: "Room to make it yours", description: "Generous plot concepts leave space for a home shaped around you.", icon: "crown" },
-      { title: "Designed with intention", description: "A cohesive vision brings streets, open space and homes together.", icon: "gem" },
+      { title: "Prime road connectivity", description: "Strategically located on a 55-metre-wide road for convenient access and future connectivity.", icon: "road" },
+      { title: "At the Dholera SIR boundary", description: "The brochure places the project at zero kilometres from the Dholera SIR boundary.", icon: "pin" },
+      { title: "A premium development", description: "Presented in the brochure as one of the region’s largest and most premium luxury projects.", icon: "crown" },
+      { title: "A distinctive concept and design", description: "A design concept intended to stand apart from other offerings in the market.", icon: "gem" },
     ],
     advantages: [
-      { title: "Neighbourhood centre", image: "/images/hero.webp", distance: "A short drive" },
-      { title: "Regional connection", image: "/images/aerial.webp", distance: "Convenient access" },
-      { title: "Open green landscapes", image: "/images/landscape.webp", distance: "Close to home" },
-      { title: "Everyday essentials", image: "/images/about-community.webp", distance: "Within the district" },
+      { title: "ABCD Building", image: "/images/dholera-abcd-building-hd.webp", distance: "Dholera" },
+      { title: "Dholera SIR", image: "/images/dholera-sir-map-hd.webp", distance: "At the boundary" },
+      { title: "Dholera International Airport", image: "/images/dholera-international-airport-hd.webp", distance: "Regional infrastructure" },
+      { title: "Sea Link", image: "/images/dholera-sea-link-hd.webp", distance: "Kalpasar vision" },
+      { title: "Ahmedabad–Dholera Expressway", image: "/images/ahmedabad-dholera-expressway-hd.webp", distance: "Regional connectivity" },
+      { title: "Blackbuck Sanctuary", image: "/images/blackbuck-sanctuary-hd.webp", distance: "Natural landmark" },
     ],
-    infrastructure: { name: "The regional vision", eyebrow: "A PLACE IN MOTION", title: "A wider vision for what comes next", description: "A growing regional story can shape the way a place connects, creates opportunity and welcomes new ideas. Explore the context around this illustrative development concept.", image: "/images/masterplan.webp", mapImage: "/images/aerial.webp", facts: [{ label: "Setting", value: "New Chandigarh" }, { label: "Character", value: "Landscape led" }, { label: "Planning", value: "Illustrative concept" }, { label: "Outlook", value: "Made for possibility" }], benefits: ["A connected regional setting", "A landscape first point of view", "Space for a considered way of living"] },
-  },
-  {
-    id: "the-imperial-enclave", name: "The Imperial Enclave", location: "Mohali", region: "Mohali region",
-    sizes: [250, 500], budget: "signature", type: "Gated plotted community", image: "/images/hero.webp",
-    description: "An illustrative gated community bringing considered architecture, open landscapes and well-planned residential streets into one cohesive vision.",
-    tagline: "A private world, thoughtfully connected.", status: "A considered vision",
-    highlights: [
-      { title: "A connected address", description: "A considered setting brings regional routes and local life closer.", icon: "road" },
-      { title: "A sense of arrival", description: "An imagined threshold sets the tone for a more personal place.", icon: "pin" },
-      { title: "Space for a finer life", description: "A generous residential vision gives everyday moments room to unfold.", icon: "crown" },
-      { title: "Distinctive by design", description: "Landscape and architecture come together in a cohesive story.", icon: "gem" },
-    ],
-    advantages: [
-      { title: "Mohali city centre", image: "/images/hero.webp", distance: "A short drive" },
-      { title: "Regional road network", image: "/images/aerial.webp", distance: "Connected with ease" },
-      { title: "Green open spaces", image: "/images/landscape.webp", distance: "A natural retreat" },
-      { title: "Community landmarks", image: "/images/about-community.webp", distance: "Close to home" },
-    ],
-    infrastructure: { name: "The connected region", eyebrow: "A PLACE IN MOTION", title: "Closer to a world of possibility", description: "The region around Mohali continues to evolve as a place to live, work and connect. This concept considers how a thoughtfully planned address can belong to that larger story.", image: "/images/masterplan.webp", mapImage: "/images/aerial.webp", facts: [{ label: "Setting", value: "Mohali" }, { label: "Character", value: "Gated community" }, { label: "Planning", value: "Illustrative concept" }, { label: "Outlook", value: "Made for possibility" }], benefits: ["A well connected regional setting", "A cohesive neighbourhood vision", "Space for a considered way of living"] },
-  },
-  {
-    id: "imperial-meadows", name: "Imperial Meadows", location: "Panchkula", region: "Panchkula region",
-    sizes: [350, 1000], budget: "bespoke", type: "Expansive residential plots", image: "/images/aerial.webp",
-    description: "An expansive land concept with a landscape-first approach, generous plot proportions and the freedom to plan for what comes next.",
-    tagline: "A more expansive idea of home.", status: "A considered vision",
-    highlights: [
-      { title: "Connected by design", description: "A forward looking location brings the wider region into view.", icon: "road" },
-      { title: "A landscape first vision", description: "Green edges and open horizons shape a softer sense of place.", icon: "pin" },
-      { title: "More room to imagine", description: "Expansive plot concepts make space for your own point of view.", icon: "crown" },
-      { title: "A distinctive setting", description: "A thoughtful design language gives the neighbourhood its character.", icon: "gem" },
-    ],
-    advantages: [
-      { title: "Panchkula landmarks", image: "/images/hero.webp", distance: "A short drive" },
-      { title: "Regional expressway", image: "/images/aerial.webp", distance: "Connected with ease" },
-      { title: "Natural landscapes", image: "/images/landscape.webp", distance: "At your doorstep" },
-      { title: "Everyday conveniences", image: "/images/about-community.webp", distance: "Close to home" },
-    ],
-    infrastructure: { name: "The regional vision", eyebrow: "A PLACE IN MOTION", title: "A region with room to grow", description: "Panchkula offers a distinctive setting at the edge of the hills and the city. This illustrative concept takes inspiration from its open landscapes and evolving regional connections.", image: "/images/masterplan.webp", mapImage: "/images/aerial.webp", facts: [{ label: "Setting", value: "Panchkula" }, { label: "Character", value: "Expansive plots" }, { label: "Planning", value: "Illustrative concept" }, { label: "Outlook", value: "Made for possibility" }], benefits: ["A distinctive regional setting", "Landscape led planning", "A more expansive idea of home"] },
+    infrastructure: { name: "The Kalpasar Project", eyebrow: "GUJARAT’S MEGA WATER PLAN", title: "Gujarat’s mega water plan", description: "The Kalpasar Project, also known as the Gulf of Khambhat Development Project, is described in the brochure as a mega-infrastructure initiative in Gujarat. The proposal is for a roughly 60–64 km dam across the Gulf of Khambhat, creating a large freshwater reservoir.", image: "/images/kalpasar-dam-hd.webp", mapImage: "/images/kalpasar-project-map-hd.webp", facts: [{ label: "Country", value: "India" }, { label: "Location", value: "Gulf of Khambhat, Gujarat" }, { label: "Proposed dam length", value: "Approximately 60–64 km" }, { label: "Construction start", value: "May 2028 (projected)" }, { label: "Opening target", value: "2035 (projected)" }, { label: "Construction cost", value: "₹1,33,246 crore" }, { label: "Owner", value: "Government of Gujarat" }, { label: "Operators", value: "Narmada, Water Resources, Water Supply and Kalpasar Department" }, { label: "Water storage capacity", value: "30–35 BCM" }, { label: "Coastal protection", value: "Approximately 250 km" }], benefits: ["Freshwater storage", "Irrigation support for over 10 lakh hectares", "Drinking and industrial water", "Salinity control", "Shorter highway travel distances", "Clean energy generation"] },
   },
 ];

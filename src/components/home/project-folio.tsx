@@ -105,7 +105,7 @@ export default function ProjectFolio({ projects }: ProjectFolioProps) {
                     </motion.div>
                   </AnimatePresence>
                 </div>
-                <div className="folio-plot-size"><span>Plot size</span><strong>{active.sizes[0]}–{active.sizes[1]} <small>sq. yd.</small></strong><button onClick={() => openProject(active)}>View project <ArrowUpRight size={16} /></button></div>
+                <div className="folio-plot-size"><span>Plot size</span><strong>{active.sizes ? <>{active.sizes[0]}–{active.sizes[1]} <small>sq. yd.</small></> : "See project details"}</strong><button onClick={() => openProject(active)}>View project <ArrowUpRight size={16} /></button></div>
               </Reveal>
             </div>
           </div>

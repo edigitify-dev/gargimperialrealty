@@ -12,11 +12,15 @@ import "./site-header.css";
 export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
   const pathname = usePathname();
   const pagePath = pathname.replace(/\/$/, "");
-  const pageSection = pagePath === "/about" ? "about" : pagePath === "/contact" ? "contact" : /^\/projects(?:\/|$)/.test(pathname) ? "projects" : /^\/blog(?:\/|$)/.test(pathname) ? "blog" : null;
-  const currentSection = pageSection ?? activeSection;
+  const pageSection = pagePath === "" || pagePath === "/" ? "home"
+    : pagePath === "/about" ? "about"
+      : pagePath === "/contact" ? "contact"
+      : /^\/projects(?:\/|$)/.test(pathname) ? "projects"
+        : /^\/blog(?:\/|$)/.test(pathname) ? "blog"
+          : null;
+  const currentSection = pageSection === "contact" ? null : pageSection;
   const overDarkHero = /^\/projects(?:\/|$)/.test(pathname) && !scrolled && !menuOpen;
 
   useEffect(() => {
@@ -24,23 +28,8 @@ export default function SiteHeader() {
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSection(entry.target.id);
-        });
-      },
-      { rootMargin: "-15% 0px -65% 0px" },
-    );
-
-    navigationLinks.forEach((link) => {
-      const section = document.getElementById(link.id);
-      if (section) observer.observe(section);
-    });
-
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      observer.disconnect();
     };
   }, [pathname]);
 
@@ -94,7 +83,7 @@ export default function SiteHeader() {
             exit={{ opacity: 0, height: 0 }}
           >
             {navigationLinks.map((link) => (
-              <a key={link.id} href={link.href} aria-current={currentSection === link.id ? (pageSection ? "page" : "location") : undefined} onClick={() => setMenuOpen(false)}>
+              <a key={link.id} className={currentSection === link.id ? "active" : ""} href={link.href} aria-current={currentSection === link.id ? "page" : undefined} onClick={() => setMenuOpen(false)}>
                 {link.text}<ArrowUpRight size={18} />
               </a>
             ))}

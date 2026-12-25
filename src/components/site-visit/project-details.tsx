@@ -24,7 +24,7 @@ export default function ProjectDetails({ project, onBookVisit }: ProjectDetailsP
         <div className="detail-facts">
           <div>
             <span>PLOT SIZE CONCEPT</span>
-            <strong>{project.sizes[0]}–{project.sizes[1]} sq. yd.</strong>
+            <strong>{project.sizes ? `${project.sizes[0]}–${project.sizes[1]} sq. yd.` : "Not specified in brochure"}</strong>
           </div>
           <div>
             <span>DEVELOPMENT TYPE</span>
