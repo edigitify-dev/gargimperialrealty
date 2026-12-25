@@ -1,13 +1,8 @@
 .header { position: absolute; top: 0; left: 0; width: 100%; z-index: 50; border-bottom: 1px solid color-mix(in srgb, var(--brand-primary) 8.2%, transparent); transition: background .3s, color .3s, box-shadow .3s, border-color .3s; }
 .header.is-scrolled { position: fixed; background: color-mix(in srgb, var(--surface) 96.1%, transparent); backdrop-filter: blur(20px); box-shadow: 0 3px 25px color-mix(in srgb, var(--brand-dark) 2.4%, transparent); }
 .header.over-dark-hero { color: var(--surface); border-color: color-mix(in srgb, var(--surface) 18%, transparent); }
-.header.over-dark-hero .brand-sub { color: color-mix(in srgb, var(--surface) 78%, transparent); }
 .header.over-dark-hero .desktop-nav a { text-shadow: 0 1px 12px rgb(0 0 0 / 24%); }
 .nav-container { width: 80.2%; max-width: 1440px; margin: auto; height: 102px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-.header .brand { gap: 18px; }
-.header .brand svg { width: 41px; height: 51px; }
-.header .brand > span { font-size: 21px; }
-.header .brand-sub { margin-top: 8px; font-size: 9px; }
 .desktop-nav { display: flex; align-items: center; gap: 31px; }
 .desktop-nav a { position: relative; padding: 15px 0; font-size: 13px; font-weight: 600; white-space: nowrap; }
 .desktop-nav a::after { content: ''; position: absolute; height: 2px; bottom: 6px; left: 0; background: var(--brand-accent); width: 100%; transform: scaleX(0); transform-origin: left; transition: transform .25s; }
@@ -18,9 +13,6 @@
 
 @media (max-width: 1300px) {
   .nav-container { width: 90%; gap: 20px; }
-  .header .brand { gap: 12px; }
-  .header .brand > span { font-size: 17px; }
-  .header .brand svg { width: 35px; }
   .desktop-nav { gap: 23px; }
   .desktop-nav a { font-size: 11px; }
   .header .nav-cta { padding-inline: 20px; gap: 18px; font-size: 11px; }
@@ -34,10 +26,6 @@
 
 @media (max-width: 760px) {
   .nav-container { width: calc(100% - 40px); height: 78px; gap: 10px; }
-  .header .brand { gap: 10px; }
-  .header .brand svg { width: 31px; height: 42px; }
-  .header .brand > span { font-size: 15px; }
-  .header .brand-sub { font-size: 7px; margin-top: 6px; }
   .desktop-nav { display: none; }
   .menu-toggle { display: block; }
   .mobile-nav { display: flex; flex-direction: column; background: var(--surface); overflow: hidden; padding-inline: 25px; }

@@ -12,10 +12,7 @@
   padding-bottom: 48px;
 }
 
-.footer-brand .brand { gap: 15px; color: var(--brand-dark); }
-.footer-brand .brand svg { width: 42px; height: 54px; }
-.footer-brand .brand > span { font-size: 24px; }
-.footer-brand .brand-sub { font-size: 10px; margin-top: 8px; }
+.footer-brand .brand { width: 270px; }
 .footer-brand > p { max-width: 290px; margin-top: 24px; color: var(--brand-primary); font-size: 14px; line-height: 1.85; }
 
 .footer-links { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; gap: 4px; padding-top: 5px; }
@@ -45,17 +42,14 @@
 
 @media (max-width: 960px) {
   .footer-main { grid-template-columns: 1.25fr 1fr 1fr; gap: 32px; }
-  .footer-brand .brand { gap: 11px; }
-  .footer-brand .brand > span { font-size: 20px; }
-  .footer-brand .brand svg { width: 35px; height: 47px; }
+  .footer-brand .brand { width: 235px; }
 }
 
 @media (max-width: 760px) {
   .site-footer { padding: 44px 0 24px; }
   .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; padding-bottom: 30px; }
   .footer-brand { grid-column: 1 / -1; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
-  .footer-brand .brand > span { font-size: 22px; }
-  .footer-brand .brand svg { width: 38px; height: 50px; }
+  .footer-brand .brand { width: 255px; }
   .footer-brand > p { margin-top: 18px; }
   .footer-links { padding-top: 0; }
   .site-footer .footer-heading { margin-bottom: 10px; font-size: 10px; }

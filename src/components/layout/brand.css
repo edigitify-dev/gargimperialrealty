@@ -1,17 +1,13 @@
-.brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
-.brand svg { width: 36px; height: 47px; }
-.brand > span { font-family: var(--serif); font-size: 16px; font-weight: 500; line-height: 1.25; }
-.brand-sub { display: block; font-family: var(--sans); font-size: 8px; margin-top: 7px; }
+.brand { display: inline-flex; align-items: center; flex: 0 0 auto; width: 260px; }
+.brand-logo { display: block; width: 100%; height: auto; object-fit: contain; }
+.brand-logo-gold { display: none; }
+.header.over-dark-hero .brand-logo-dark { display: none; }
+.header.over-dark-hero .brand-logo-gold { display: block; }
 
 @media (max-width: 1200px) {
-  .brand > span { font-size: 13px; }
-  .brand-sub { font-size: 7px; }
-  .brand svg { width: 32px; }
+  .brand { width: 215px; }
 }
 
 @media (max-width: 760px) {
-  .brand { gap: 9px; }
-  .brand svg { width: 28px; height: 39px; }
-  .brand > span { font-size: 13px; }
-  .brand-sub { font-size: 6px; margin-top: 5px; }
+  .brand { width: 175px; }
 }
