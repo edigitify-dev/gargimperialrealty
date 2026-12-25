@@ -15,8 +15,9 @@ export default function SiteHeader() {
   const [activeSection, setActiveSection] = useState("home");
   const pathname = usePathname();
   const pagePath = pathname.replace(/\/$/, "");
-  const pageSection = pagePath === "/about" ? "about" : pagePath === "/contact" ? "contact" : /^\/blog(?:\/|$)/.test(pathname) ? "blog" : null;
+  const pageSection = pagePath === "/about" ? "about" : pagePath === "/contact" ? "contact" : /^\/projects(?:\/|$)/.test(pathname) ? "projects" : /^\/blog(?:\/|$)/.test(pathname) ? "blog" : null;
   const currentSection = pageSection ?? activeSection;
+  const overDarkHero = /^\/projects(?:\/|$)/.test(pathname) && !scrolled && !menuOpen;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 35);
@@ -54,14 +55,14 @@ export default function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className={`header ${scrolled || menuOpen ? "is-scrolled" : ""}`}>
+    <header className={`header ${scrolled || menuOpen ? "is-scrolled" : ""} ${overDarkHero ? "over-dark-hero" : ""}`}>
       <div className="nav-container">
         <Brand />
         <nav className="desktop-nav" aria-label="Main navigation">
           {navigationLinks.map((link) => (
             <a
               key={link.id}
-              className={currentSection === link.id ? "active" : ""}
+              className={`${currentSection === link.id ? "active" : ""}`}
               href={link.href}
               aria-current={currentSection === link.id ? (pageSection ? "page" : "location") : undefined}
             >

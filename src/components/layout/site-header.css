@@ -1,5 +1,8 @@
-.header { position: absolute; top: 0; left: 0; width: 100%; z-index: 50; border-bottom: 1px solid color-mix(in srgb, var(--brand-primary) 8.2%, transparent); transition: background .3s, box-shadow .3s; }
+.header { position: absolute; top: 0; left: 0; width: 100%; z-index: 50; border-bottom: 1px solid color-mix(in srgb, var(--brand-primary) 8.2%, transparent); transition: background .3s, color .3s, box-shadow .3s, border-color .3s; }
 .header.is-scrolled { position: fixed; background: color-mix(in srgb, var(--surface) 96.1%, transparent); backdrop-filter: blur(20px); box-shadow: 0 3px 25px color-mix(in srgb, var(--brand-dark) 2.4%, transparent); }
+.header.over-dark-hero { color: var(--surface); border-color: color-mix(in srgb, var(--surface) 18%, transparent); }
+.header.over-dark-hero .brand-sub { color: color-mix(in srgb, var(--surface) 78%, transparent); }
+.header.over-dark-hero .desktop-nav a { text-shadow: 0 1px 12px rgb(0 0 0 / 24%); }
 .nav-container { width: 80.2%; max-width: 1440px; margin: auto; height: 102px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
 .header .brand { gap: 18px; }
 .header .brand svg { width: 41px; height: 51px; }
