@@ -22,6 +22,7 @@ import SiteHeader from "@/components/layout/site-header";
 import SiteFooter from "@/components/layout/site-footer";
 import ScrollProgress from "@/components/motion/scroll-progress";
 import HorizonCTA from "@/components/home/horizon-cta";
+import "./project-pages.css";
 
 const icons = { road: Route, pin: MapPin, crown: Crown, gem: Gem };
 const ease = [.22, 1, .36, 1] as const;
@@ -92,7 +93,7 @@ export function ProjectIndex({ projects }: { projects: Project[] }) {
                       <p className="mb-[10px] flex items-center gap-[5px] text-[8px] text-[var(--text-muted)]">
                         <MapPin size={12} /> {project.location} · {project.region}
                       </p>
-                      <h2 className="text-[29px] tracking-[-.035em] md:text-[clamp(25px,3vw,42px)]">{project.name}</h2>
+                      <h2 className="project-card-title">{project.name}</h2>
                       <p className="mt-[7px] text-[10px] text-[var(--text-muted)]">{project.tagline}</p>
                     </div>
                     <span className="max-w-[95px] text-right text-[8px] leading-[1.6] text-[var(--text-muted)] md:max-w-[130px]">
@@ -135,7 +136,7 @@ export function ProjectDetail({ project, related }: { project: Project; related:
               <p className="mb-[17px] text-[10px] tracking-[.06em] text-[var(--brand-accent)]">
                 {project.status} <span className="mx-2 text-white/55">·</span> {project.location}
               </p>
-              <h1 className="max-w-[900px] text-[clamp(53px,13vw,82px)] leading-[.96] tracking-[-.065em] md:text-[clamp(56px,9vw,130px)]">
+              <h1 className="project-detail-title">
                 {project.name}
               </h1>
               <p className="mt-[23px] text-[clamp(13px,1.5vw,17px)] text-white/80">{project.tagline}</p>
